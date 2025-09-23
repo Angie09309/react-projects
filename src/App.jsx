@@ -1,27 +1,39 @@
-import { useState } from 'react'
 import './App.css'
 import { TwitterFollowCard } from './TwitterFollowCard'
 
+
+const users = [
+    {
+        userName: 'LanaLopez',
+        name: 'Lana Maria',
+        isFollowing: true
+    },
+    {
+        userName: 'Juan1',
+        name: 'Juanito Perez',
+        isFollowing: false
+    },
+    {
+        userName: 'PacoH',
+        name: 'Paco Hermano',
+        isFollowing: true
+    }
+]
+
 export default function App() {
-    const [name, setName] = useState("Laura")
-
-    console.log('render with name: ', name)
     return (
-        <section className='App'>
-            <TwitterFollowCard userName="Anna">
-                Anna Maria
-            </TwitterFollowCard>
-
-            <TwitterFollowCard userName="sofiaR">
-                Sofi Rojas
-            </TwitterFollowCard>
-
-            <TwitterFollowCard userName={name}>
-                Ferndado Mayor
-            </TwitterFollowCard>
-
-            <button onClick={() => setName('pedrom')}>Cambio nombre</button>
+        <section className="App">
+            {
+                users.map(({ userName, name, isFollowing }) => (
+                    <TwitterFollowCard
+                        key={userName}
+                        userName={userName}
+                        initialIsFollowing={isFollowing}
+                    >
+                        {name}
+                    </TwitterFollowCard>
+                ))
+            }
         </section>
-
     )
 }

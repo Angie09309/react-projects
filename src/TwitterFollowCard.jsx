@@ -5,27 +5,28 @@ export function TwitterFollowCard({ children, userName }) {
     console.log('[TwitterFollowCard] render with userName: ', userName)
 
     const text = isFollowing ? 'Siguendo' : 'Seguir'
-    const buttonClasName = isFollowing ? 'tw-folloxCard-button is-following' : 'tw-folloxCard-button'
+    const buttonClasName = isFollowing ? 'tw-followCard-button is-following' : 'tw-followCard-button'
 
     const handleClick = () => {
         setIsFollowing(!isFollowing)
     }
     return (
-        <article className='tw-folloxCard'>
-            <header className='tw-folloxCard-header'>
+        <article className='tw-followCard'>
+            <header className='tw-followCard-header'>
                 <img
-                    className='tw-folloxCard-avatar'
+                    className='tw-followCard-avatar'
                     src={`https://unavatar.io/${userName}`}
                     alt="Avatar" />
-                <div className='tw-folloxCard-info'>
+                <div className='tw-followCard-info'>
                     <strong>{children}</strong>
-                    <span className='tw-folloxCard-infoUserName'>@{userName}</span>
+                    <span className='tw-followCard-infoUserName'>@{userName}</span>
                 </div>
             </header>
 
             <aside>
                 <button className={buttonClasName} onClick={handleClick}>
-                    {text}
+                    <span className="tw-followCard-text">{text}</span>
+                    <span className="tw-followCard-stopFollow">Dejar de seguir</span>
                 </button>
             </aside>
         </article>
